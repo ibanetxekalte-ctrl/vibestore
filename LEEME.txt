@@ -1,0 +1,9 @@
+MI TIENDA - PROTOTIPO
+
+Incluye catálogo de ejemplo y carrito guardado en el navegador. No acepta pagos, no registra pedidos ni conecta proveedores. No usar para ventas reales todavía.
+
+Para publicar en Cloudflare Pages: sube este proyecto a un repositorio nuevo de GitHub. En Cloudflare Workers & Pages crea un proyecto Pages conectado al repositorio, sin comando de compilación y con directorio de salida public. Si la interfaz ofrece carga directa de archivos, también puedes subir el contenido de public.
+
+Para cambiar productos edita la lista products en public/app.js. El precio está en céntimos de euro. El nombre de la tienda se cambia en public/index.html.
+
+Antes de vender: configurar pasarela de pago con verificación de servidor, base de datos de pedidos, integración con proveedor, impuestos, envíos y textos legales. No almacenar tarjetas ni claves secretas en el código público.
