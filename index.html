@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vibestore</title>
+<link rel="icon" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a101c;--card:#121b2c;--img:#1b263b;--txt:#f4efe4;--mut:#bcc2cf;--gold:#c9a961;--line:#35342f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Manrope,sans-serif}
+.w{max-width:1120px;margin:auto;padding:0 20px}h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+header{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+.logo{display:flex;gap:12px;align-items:center;font-weight:700;letter-spacing:.18em}
+input{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:4px;padding:12px;font:inherit;width:260px;max-width:100%}
+.hero{background:linear-gradient(135deg,#17233a,#0f1829);border:1px solid #6e5c34;border-radius:4px;padding:64px 32px}
+.hero h1{font-size:clamp(40px,7vw,68px);color:#e6cf98;max-width:640px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0}
+button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 20px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--txt);cursor:pointer}
+button[aria-pressed=true],.buy{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+section h2{font-size:38px;margin:32px 0 16px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px}
+article p{margin:0;color:var(--mut);font-size:14px;flex:1}h3{font-size:24px}
+.pic{background:var(--img);border-radius:4px;aspect-ratio:4/3;display:grid;place-items:center}
+.pic svg{width:45%;fill:none;stroke:var(--gold);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+dialog{background:var(--card);color:var(--txt);border:1px solid #6e5c34;border-radius:6px;width:min(440px,92vw);padding:24px}dialog::backdrop{background:#000b}
+dialog .row{display:flex;gap:8px;flex-wrap:wrap}
+footer{color:var(--mut);font-size:14px;padding-top:48px;padding-bottom:32px}
+.wm{position:absolute;width:70%;max-width:800px;pointer-events:none}.wm1{left:-15%;top:22%}.wm2{right:-15%;top:52%}.wm3{left:5%;top:76%}
+body{position:relative;overflow-x:hidden}.wm{z-index:-1}.hero{position:relative;overflow:hidden}.hero>*{position:relative}.hero>.hm{position:absolute;right:-20px;top:0;width:420px;max-width:70%;pointer-events:none}
+@media(max-width:749px){
+.w{padding:0 16px}header{padding-top:16px}
+input{width:100%;font-size:16px}
+.hero{padding:170px 20px 32px}.hero h1{font-size:36px}.hero>.hm{width:150px}
+.g{grid-template-columns:minmax(0,1fr)}
+nav{gap:8px;margin:24px 0}button{padding:0 14px}
+section h2{font-size:30px}
+}
+.pic img{width:100%;height:100%;object-fit:contain}.pic{overflow:hidden}
+</style></head><body><svg class="wm wm1" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 19L32 47L48 19" fill="none" stroke="#c9a961" stroke-opacity=".07" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="20" r="5" fill="#c9a961" fill-opacity=".1"/></svg><svg class="wm wm2" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 19L32 47L48 19" fill="none" stroke="#c9a961" stroke-opacity=".07" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="20" r="5" fill="#c9a961" fill-opacity=".1"/></svg><svg class="wm wm3" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 19L32 47L48 19" fill="none" stroke="#c9a961" stroke-opacity=".07" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="20" r="5" fill="#c9a961" fill-opacity=".1"/></svg>
+<header class="w"><div class="logo"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14" fill="#121b2c" stroke="#c9a961" stroke-width="2"/><path d="M16 19L32 47L48 19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="20" r="5" fill="#c9a961"/></svg>VIBESTORE</div><input id="q" type="search" placeholder="Buscar productos" aria-label="Buscar productos"></header>
+<main class="w"><div class="hero"><svg class="hm" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 19L32 47L48 19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="20" r="5" fill="#c9a961"/></svg><h1>Selección cuidada para tu día a día</h1><p>Productos elegidos con criterio.</p></div>
+<nav id="nav" aria-label="Categorías"></nav><div id="list" aria-live="polite"></div><p style="text-align:center"><button id="mas" hidden>Cargar más productos</button></p></main>
+<footer class="w">© Vibestore</footer>
+<dialog id="d"></dialog>
+<script>
+const $=s=>document.querySelector(s),e=t=>String(t||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let P=[],cat='Todas',msg='Cargando productos…';
+const pic=p=>`<div class="pic">${p.imagen?`<img src="${e(p.imagen)}" alt="${e(p.nombre)}" loading="lazy">`:''}</div>`;
+function draw(){const q=$('#q').value.toLowerCase();
+$('#nav').innerHTML=['Todas',...new Set(P.map(p=>p.categoria).filter(Boolean))].map(c=>`<button aria-pressed="${c==cat}" data-c="${e(c)}">${e(c)}</button>`).join('');
+const f=P.map((p,i)=>[p,i]).filter(([p])=>(cat=='Todas'||p.categoria==cat)&&p.nombre.toLowerCase().includes(q));
+$('#list').innerHTML=f.length?`<div class="g">${f.map(([p,i])=>`<article>${pic(p)}<h3>${e(p.nombre)}</h3>${p.agotado?'<p>Agotado</p>':''}<button class="buy" data-i="${i}">Ver producto</button></article>`).join('')}</div>`:`<p>${P.length?'No hay productos con ese nombre.':msg}</p>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.c){cat=d.c;draw()}else if(d.i){const p=P[d.i];$('#d').innerHTML=`${pic(p)}<h2 style="margin:16px 0 8px">${e(p.nombre)}</h2><p>${e(p.descripcion)}</p><button data-x>Cerrar</button>`;$('#d').showModal()}else if('x'in d)$('#d').close()});
+$('#q').addEventListener('input',draw);draw();
+let n=1;const mas=$('#mas');
+function cargar(){mas.disabled=true;
+fetch('/api/productos?pagina='+n).then(r=>r.json()).then(j=>{if(!j.productos)throw j.error;P.push(...j.productos);msg='Todavía no hay productos.';mas.hidden=n>=j.ultima;n++;draw()})
+.catch(x=>{msg=typeof x=='string'?x:'No se han podido cargar los productos. Recarga la página.';draw()}).finally(()=>mas.disabled=false)}
+mas.addEventListener('click',cargar);cargar();
+</script></body></html>
