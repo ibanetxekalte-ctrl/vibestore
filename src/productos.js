@@ -7,7 +7,7 @@ export async function onRequestGet({ request, env }) {
     const url = new URL(env.AW_PRODUCTS_URL);
     url.searchParams.set('include', 'department,sub_department,family');
     url.searchParams.set('page', pagina);
-    const r = await fetch(url, { headers: { Authorization: `Bearer ${env.AW_TOKEN}`, Accept: 'application/json, text/csv' } });
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${env.AW_TOKEN.replace(/^\s*Bearer\s+|["'\s]/gi, '')}`, Accept: 'application/json, text/csv' } });
     if (!r.ok) return responder({ error: `AW ha respondido con el error ${r.status}.` }, 502);
     const texto = (await r.text()).trim();
     let filas, ultima = pagina;
