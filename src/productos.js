@@ -10,7 +10,9 @@ export async function onRequestGet({ request, env }) {
     const r = await fetch(url, { headers: { Authorization: `Bearer ${env.AW_TOKEN.replace(/^\s*Bearer\s+|["'\s]/gi, '')}`, Accept: 'application/json, text/csv' } });
     if (!r.ok) {
       const limpio = env.AW_TOKEN.replace(/^\s*Bearer\s+|["'\s]/gi, '');
-      return responder({ error: `AW ha respondido con el error ${r.status}.`, direccion: url.origin + url.pathname, detalle: (await r.text()).slice(0, 200), formatoToken: /^\d+\|\w+$/.test(limpio) ? 'correcto' : 'revisar' }, 502);
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(limpio));
+      const huella = [...new Uint8Array(hash)].slice(0, 4).map(b => b.toString(16).padStart(2, '0')).join('');
+      return responder({ error: `AW ha respondido con el error ${r.status}.`, longitud: limpio.length, huella }, 502);
     }
     const texto = (await r.text()).trim();
     let filas, ultima = pagina;
