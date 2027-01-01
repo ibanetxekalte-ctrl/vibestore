@@ -5,6 +5,6 @@
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "keep_vars": true,
   "vars": {
-    "AW_PRODUCTS_URL": "https://api.aiku-sandbox.uk/app/re-api/dropshipping/products"
+    "AW_PRODUCTS_URL": "https://api.aiku.io/app/re-api/dropshipping/products"
   }
 }
