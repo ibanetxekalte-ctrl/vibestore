@@ -8,7 +8,10 @@ export async function onRequestGet({ request, env }) {
     url.searchParams.set('include', 'department,sub_department,family');
     url.searchParams.set('page', pagina);
     const r = await fetch(url, { headers: { Authorization: `Bearer ${env.AW_TOKEN.replace(/^\s*Bearer\s+|["'\s]/gi, '')}`, Accept: 'application/json, text/csv' } });
-        if (!r.ok) return responder({ error: `AW ha respondido con el error ${r.status}.`, direccion: url.origin + url.pathname, detalle: (await r.text()).slice(0, 200), formatoToken: /^\d+\|\w+$/.test(env.AW_TOKEN.trim()) ? 'correcto' : 'revisar' }, 502);
+    if (!r.ok) {
+      const limpio = env.AW_TOKEN.replace(/^\s*Bearer\s+|["'\s]/gi, '');
+      return responder({ error: `AW ha respondido con el error ${r.status}.`, direccion: url.origin + url.pathname, detalle: (await r.text()).slice(0, 200), formatoToken: /^\d+\|\w+$/.test(limpio) ? 'correcto' : 'revisar' }, 502);
+    }
     const texto = (await r.text()).trim();
     let filas, ultima = pagina;
     if (texto.startsWith('{') || texto.startsWith('[')) {
