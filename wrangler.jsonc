@@ -3,5 +3,7 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
-  "keep_vars": true
-}
+    "keep_vars": true,
+  "vars": {
+    "AW_PRODUCTS_URL": "https://api.aiku.io/app/re-api/dropshipping/products"
+  }
